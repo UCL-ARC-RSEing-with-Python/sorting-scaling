@@ -105,11 +105,24 @@ if __name__ == "__main__":
         default=Path(__file__).parent / ".." / "outputs" / "out.npz",
         help="File to save generated scaling data to. Defaults to 'outputs/out.npz'.",
     )
+    parser.add_argument(
+        "-o",
+        "--how",
+        type=str,
+        default="random",
+        help="How the input data should be sorted. "
+        "'random', 'sorted', or 'anti-sorted' are valid options.",
+    )
 
     args = parser.parse_args()
     save_to = Path(args.save)
     save_to.parent.mkdir(exist_ok=True, parents=True)
 
+    if args.how not in ["random", "sorted", "anti-sorted"]:
+        raise ValueError(
+            f"Argument value for HOW ({args.how}) "
+            "not recognised, check --help for valid options."
+        )
     if not args.fast:
         input_sizes = np.unique(
             np.logspace(0.0, 6.0, num=6 * 2 - 1, base=2.0, endpoint=True, dtype=int)
@@ -129,7 +142,9 @@ if __name__ == "__main__":
     # Gather execution times whilst scaling input array sizes
     for i, array_size in enumerate(input_sizes):
         print(f"({i + 1} / {n_sizes}) Array size: {array_size}")
-        input_data = generate_input_data(seed=args.seed, array_size=array_size)
+        input_data = generate_input_data(
+            seed=args.seed, array_size=array_size, how=args.how
+        )
 
         for method_name, method in [
             ("bubble", bubble_sort),
