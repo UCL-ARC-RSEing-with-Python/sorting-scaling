@@ -7,16 +7,20 @@ import numpy as np
 
 
 def plot_scaling_results(
-    execution_times: dict[Literal["bubble", "insertion", "merge"], np.ndarray],
+    bubble: np.ndarray,
+    insertion: np.ndarray,
+    merge: np.ndarray,
     input_sizes: np.ndarray,
 ) -> plt.Figure:
     """Plot sorting algorithm execution time scaling with array input size.
 
     Args:
-        execution_times: dict[str, np.ndarray]
-            Execution times for each of the sorting algorithms. Keys are
-            'bubble', 'insertion', and 'merge' corresponding to the
-            respective sorting methods.
+        bubble: np.ndarray
+            Execution time for the `bubble_sort` algorithm.
+        insertion: np.ndarray
+            Execution time for the `insertion_sort` algorithm.
+        merge: np.ndarray
+            Execution time for the `merge_sort` algorithm.
         input_sizes: np.ndarray
             The number of elements in the array to sort. `input_sizes[i]`
             is the size of the input array that resulted in an execution
@@ -58,8 +62,8 @@ if __name__ == "__main__":
     save_to = Path(args.save)
     save_to.parent.mkdir(exist_ok=True, parents=True)
 
-    data = np.load(args.npz_fle)
+    data = np.load(args.npz_fle[0])
 
-    plot = plot_scaling_results(data["execution_times"], data["input_sizes"])
+    plot = plot_scaling_results(**data)
     plot.savefig(save_to)
     plot.show()
