@@ -15,13 +15,14 @@ Whilst all the algorithms will all return the same answer, they do not operate i
 
 - The package code can be found inside the `src` directory.
   The three sorting algorithms can be imported from the respectively-named files.
-- The `scripts` directory contains the `runtime.py` script, which aims to measure the performance of the various sorting algorithms.
-  You will be completing this script as part of the exercises.
+- The `scripts` directory contains the two scripts, which we will use to measure the performance of the various sorting algorithms.
+  You will be completing these scripts as part of the exercises.
 
 > [!NOTE]
 > The `sorting_timing.py` script generates an array of list sizes for the algorithms to sort via `np.logspace`.
 > The range that is provided typically results in the script taking around 5-10mins to complete, using 1 repeat for each input size.
 > As such, when you are first starting to fill in the blanks in the script and just want to check if things are working, we recommend reducing the range of input sizes - `sorting_timing.py` accepts a `--fast` flag to do this.
+> When you're happy that your code is working, you can drop the `--fast` flag to have the script run over the full range of input sizes.
 
 - The `tests` directory contains a few basic tests for the sorting algorithms to check that they are actually doing the right thing, _and_ to help flag if you accidentally change something about the methods themselves.
   You can run the tests using `pytest`.
