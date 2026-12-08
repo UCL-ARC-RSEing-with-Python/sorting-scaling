@@ -184,3 +184,8 @@ src/**/_version.py
 **/*.png
 **/*.svg
 **/*.jpeg
+
+# Avoid saving binary numpy-array files, and the default output directory
+outputs/
+**/*.npz
+**/*.npy

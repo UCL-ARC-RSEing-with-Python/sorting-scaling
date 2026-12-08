@@ -1,9 +1,7 @@
 import argparse
 from collections.abc import Callable
 from pathlib import Path
-from typing import Literal
 
-import matplotlib.pyplot as plt
 import numpy as np
 
 from sorting.bubble import bubble_sort
@@ -22,41 +20,6 @@ def generate_input_data(seed: int, array_size: int) -> list:
 
     # Create the input data array here, shuffle it, and then return the shuffled
     # values.
-
-
-def plot_scaling_results(
-    execution_times: dict[Literal["bubble", "insertion", "merge"], np.ndarray],
-    input_sizes: np.ndarray,
-    *,
-    save_to: Path | None = None,
-) -> plt.Figure:
-    """Plot sorting algorithm execution time scaling with array input size.
-
-    Args:
-        execution_times: dict[str, np.ndarray]
-            Execution times for each of the sorting algorithms. Keys are
-            'bubble', 'insertion', and 'merge' corresponding to the
-            respective sorting methods.
-        input_sizes: np.ndarray
-            The number of elements in the array to sort. `input_sizes[i]`
-            is the size of the input array that resulted in an execution
-            time of `execution_times[method][i]`.
-        save_to: Path | None, default None
-            If provided, save the generated figure to the given file.
-
-    Returns:
-        plt.Figure:
-            Figure object containing the plot.
-    """
-    fig = plt.figure()
-
-    # Create your plot(s) in a manner that you see fit.
-    # One axes for all 3 algorithms? Separate axes that share the x-values?
-    # Up to you, just make sure it's readable!
-
-    if save_to:
-        fig.savefig(save_to)
-    return fig
 
 
 def record_execution_time(
@@ -95,7 +58,8 @@ def record_execution_time(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         prog="sorting-timing",
-        description="Python script for timing the execution of sorting algorithms when the input array sizes are scaled.",
+        description="Python script for timing the execution of sorting algorithms when the input array sizes are scaled. "
+        "Saves the recorded execution times and the input sizes to a `.npz` file, so data can be later loaded and plotted.",
     )
     parser.add_argument(
         "seed",
@@ -112,19 +76,33 @@ if __name__ == "__main__":
         "Minimum execution time across all repeats is reported.",
     )
     parser.add_argument(
+        "-f",
+        "--fast",
+        action="store_true",
+        help="Use a smaller range of input sizes. "
+        "Helpful when running the script to see if the times are recorded correctly, as it reduces the runtime. "
+        "Do not pass this option if you want to gather runtime data for the complete range of input sizes.",
+    )
+    parser.add_argument(
         "-s",
         "--save",
         type=Path,
-        default=None,
-        help="File to save generated scaling plots to.",
+        default=Path(__file__).parent / "outputs" / "out.npz",
+        help="File to save generated scaling data to. Defaults to 'outputs/out.npz'.",
     )
 
     args = parser.parse_args()
-    save_to = Path(args.save) if args.save is not None else None
+    save_to = Path(args.save)
+    save_to.parent.mkdir(exist_ok=True, parents=True)
 
-    input_sizes = np.unique(
-        np.logspace(0.0, 6.0, num=6 * 2 - 1, base=2.0, endpoint=True, dtype=int)
-    )
+    if not args.fast:
+        input_sizes = np.unique(
+            np.logspace(0.0, 6.0, num=6 * 2 - 1, base=2.0, endpoint=True, dtype=int)
+        )
+    else:
+        input_sizes = np.unique(
+            np.logspace(0.0, 4.0, num=6 * 2 - 1, base=2.0, endpoint=True, dtype=int)
+        )
     n_sizes = input_sizes.size
 
     execution_times = {
@@ -149,6 +127,4 @@ if __name__ == "__main__":
             print(f"{t_exe:.2e}s", end="\n", flush=True)
         print("\n", end="", flush=True)
 
-    # Plot (and optionally save) your results!
-    plot = plot_scaling_results(execution_times, input_sizes, save_to=save_to)
-    plot.show()
+    np.savez(save_to, input_sizes=input_sizes, **execution_times)
