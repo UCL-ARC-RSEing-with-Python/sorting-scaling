@@ -25,3 +25,27 @@ Whilst all the algorithms will all return the same answer, they do not operate i
 
 - The `tests` directory contains a few basic tests for the sorting algorithms to check that they are actually doing the right thing, _and_ to help flag if you accidentally change something about the methods themselves.
   You can run the tests using `pytest`.
+
+## Running the Scripts
+
+You will first need to install the `sorting` package provided by the repository - we recommend you do this in editable mode, like we did in week 7, when we were developing Python packages. In the Python environment that you want to install the package into (we recommend your `comp0233` environment if you aren't sure), install the package in editable mode:
+
+```bash
+# Activate the environment that you want to install the package into.
+# If you're not using conda for your environment management, swap this command out for
+# the one that your environment manager uses.
+(base) $ conda activate comp0233
+# Install the package in editable mode
+(comp0233) $ pip install -e .
+```
+
+Once the package is installed, you should be able to run both scripts from the repository root:
+
+```bash
+# The --help flags will give you the command-line options.
+# You can swap --help out for the actual options you want to use.
+(comp0233) $ python scripts/sorting_timing.py --help
+(comp0233) $ python scripts/sorting_plotting.py --help
+```
+
+(There is no need to re-install the package every time you want to run the scripts).
