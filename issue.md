@@ -2,30 +2,39 @@
 
 In this exercise you will practice recording scaling information about code execution time with the size of the inputs to said code.
 
-- Fork [the `sorting-scaling` repository](FIXME), and then clone yourself a local copy.
-- Study the repository code and examine the `README.md` file so you understand what the code in the repository codes, and what the `scripts/runtime.py` file is meant to do.
+- Fork [the `sorting-scaling` repository](https://github.com/${org}/sorting-scaling), and then clone yourself a local copy.
+  If you're working in a group, only one person will need to fork and clone today.
+- Study the repository code and the `README.md` file.
+  Make sure you understand:
+  - What the code in the package provided by the repository does.
+  - What the `scripts/sorting_timing.py` and `scripts/sorting_plotting.py` are meant to do.
 
-Our objective is to determine the scaling relationship between the execution time ($t_{exe}$) of the three sorting algorithms and the size of the input array ($N$) that they are asked to sort.
-We will do this by asking the algorithms to sort lists of increasing input size (number of elements) and timing how long each algorithm takes to do this.
-You will need to complete the missing steps in `scripts/runtime.py` so that you can record this information.
+Our objective is to determine the scaling relationship between the execution time ($t_{exe}$) of the three sorting algorithms provided by the package; `bubble_sort`, `insertion_sort`, and `merge_sort`, and the size of the input array ($N$) that they are asked to sort. We will do this by asking the algorithms to sort lists of increasing input size (number of elements) and timing how long each algorithm takes to do this. You will need to complete the missing steps in  the two scripts to achieve this.
 
 ## Write the Functionality for Recording Execution Times
 
-1. First, complete the implementation of the `generate_input_data` function.
+We'll focus first on actually gathering data (numerical values) for $t_{exe}$ and $N$, for each of the three sorting methods.
+As such, let's first focus on the `scripts/sorting_timing.py` file.
+
+1. Complete the implementation of the `generate_input_data` function.
    Read the function's docstring to understand what it should be doing, and what it must return.
 2. Next, implement the `record_execution_time` method.
    Remember that you should use a performance timer like `timeit.timeit` or `timeit.repeats` during your tests, and not a system-time recorder.
 
-Once you have completed these steps, you should be able to run the script and see $t_{exe}$ being reported in your terminal.
+Once you have completed these steps, you should be able to run the script and see $t_{exe}$ being reported in your terminal. The script will also save the output data to an `.npz` file, which we will load into our plotting script. It is important to save the data after we generate it, since it takes a non-insignificant amount of time for the completed `sorting_timing.py` script to run! Once we have the data saved, we can then play around with formatting our plot without needing to constantly re-generate it, since we can just re-load it.
 
-> [!IMPORTANT]
-> React with your favourite emoji to this issue once you're able to see the execution times being reported. 🎉
+> [!TIP]
+> You can pass the `--fast` flag to the script to have it run over a smaller range of input values.
+> This will take less time to run, and is helpful if you just want to check that your implementations of `generate_input_data` and `record_execution_time` are working as intended.
+> You can also run the script in debug mode with this flag if you want to place breakpoints to examine the input arrays you're generating.
 
-The script will error when it tries to create the plot, since we haven't implemented that yet... so let's do that next!
+Use `sorting_timing.py` to gather $t_{exe}$ values for the full range of $N$ values. This will likely take between 5-10 mins to run, so be patient! React with your favourite emoji to this issue once you're able to see the execution times being reported, and saved to an `.npz` file. 🎉
 
 ## Interpret the Outputs
 
-1. Implement the `plot_scaling_results` figure.
+Now let's focus on creating a plot and determining the scaling relationships for each of the sorting algorithms. We'll use the `scripts/sorting_plotting.py` for this.
+
+1. Implement the `plot_scaling_results` figure inside the `sorting_plotting.py` script.
    This function will receive the $t_{exe}$ values for each of the algorithms, and the input sizes $N$ that were used to collect them.
    It is up to you to produce a well-formatted plot using this information, plotting $t_{exe}$ (on the y-axis) against $N$ (on the x-axis).
 2. Using the information from your plot, theorise about what the relationship between the execution time $t_{exe}$ and $N$ is for each of the algorithms.
