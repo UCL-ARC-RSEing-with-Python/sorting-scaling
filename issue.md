@@ -27,6 +27,25 @@ Once you have completed these steps, you should be able to run the script and se
 > You can pass the `--fast` flag to the script to have it run over a smaller range of input values.
 > This will take less time to run, and is helpful if you just want to check that your implementations of `generate_input_data` and `record_execution_time` are working as intended.
 > You can also run the script in debug mode with this flag if you want to place breakpoints to examine the input arrays you're generating.
+> If you create the following `.vscode/launch.json` file in your repository;
+>
+> ```json
+> {
+>   "version": "0.2.0",
+>   "configurations": [
+>     {
+>       "name": "Python Debugger: Current File with Arguments",
+>       "type": "debugpy",
+>       "request": "launch",
+>       "program": "${file}",
+>       "console": "integratedTerminal",
+>       "args": "${command:pickArgs}"
+>     }
+>   ]
+> }
+> ```
+>
+> you will be able to use the "Python Debugger: Current File with Arguments" to run either of the scripts in debug mode, and will be prompted to enter the command-line arguments.
 
 Use `sorting_timing.py` to gather $t_{exe}$ values for the full range of $N$ values. This will likely take between 5-10 mins to run, so be patient! React with your favourite emoji to this issue once you're able to see the execution times being reported, and saved to an `.npz` file. 🎉
 
