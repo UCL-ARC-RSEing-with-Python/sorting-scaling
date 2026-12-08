@@ -54,7 +54,7 @@ if __name__ == "__main__":
         "-s",
         "--save",
         type=Path,
-        default=Path(__file__).parent / "outputs" / "plot.png",
+        default=Path(__file__).parent / ".." / "outputs" / "plot.png",
         help="File to save generated plot of scaling data to. Defaults to 'outputs/plot.png'.",
     )
     args = parser.parse_args()

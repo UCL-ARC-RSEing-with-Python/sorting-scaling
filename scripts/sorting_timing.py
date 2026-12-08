@@ -87,7 +87,7 @@ if __name__ == "__main__":
         "-s",
         "--save",
         type=Path,
-        default=Path(__file__).parent / "outputs" / "out.npz",
+        default=Path(__file__).parent / ".." / "outputs" / "out.npz",
         help="File to save generated scaling data to. Defaults to 'outputs/out.npz'.",
     )
 
