@@ -1,6 +1,5 @@
 import argparse
 from pathlib import Path
-from typing import Literal
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -62,7 +61,7 @@ if __name__ == "__main__":
     save_to = Path(args.save)
     save_to.parent.mkdir(exist_ok=True, parents=True)
 
-    data = np.load(args.npz_fle[0])
+    data = np.load(args.npz_file[0])
 
     plot = plot_scaling_results(**data)
     plot.savefig(save_to)
